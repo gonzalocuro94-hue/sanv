@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín? 💓</title>
+
+<!-- FUENTES GOOGLE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ESQUINAS */
+.corner {
+  position: fixed;
+  top: 10px;
+  width: 150px;
+  z-index: 200;
+}
+.left { left: 10px; }
+.right { right: 10px; }
+.corner img { width: 100%; border-radius: 15px; }
+
+/* PANTALLA INICIAL */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.start-screen img {
+  width: 80%;      /* Imagen más grande y responsiva */
+  max-width: 500px; /* nunca más de 500px */
+  border-radius: 20px;
+}
+
+.start-notification {
+  background: #ffe6ef;
+  color: #e91e63;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.open-btn {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 25px;
+  background: #ff5c8a;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* TARJETA */
+.card {
+  position: relative;
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+/* TEXTO */
+h1, #finalMessage {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 34px;
+  color: #e91e63;
+  margin: 15px 0;
+  position: relative;
+  z-index: 6;
+}
+
+#message { margin: 15px 0; }
+
+#mainImage {
+  width: 80%;
+  border-radius: 15px;
+}
+
+.no-image {
+  width: 70%;
+  border-radius: 15px;
+  display: none;
+  margin: 15px auto;
+}
+
+.final {
+  position: absolute;
+  width: 300px;
+  z-index: 1;
+}
+
+#leftImage {
+  top: -40px;
+  left: 70px;
+  transform: rotate(-45deg) translate(-50%, -50%);
+}
+
+#rightImage {
+  top: -40px;
+  right: 70px;
+  transform: rotate(45deg) translate(50%, -50%);
+}
+
+#finalVideo {
+  width: 100%;
+  border-radius: 15px;
+  display: none;
+  position: relative;
+  z-index: 5;
+}
+
+#finalMessage { display: none; }
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+@keyframes latido {
+  0%   { transform: scale(var(--base-scale)); }
+  25%  { transform: scale(calc(var(--base-scale) * 1.08)); }
+  50%  { transform: scale(var(--base-scale)); }
+  75%  { transform: scale(calc(var(--base-scale) * 1.12)); }
+  100% { transform: scale(var(--base-scale)); }
+}
+
+#yesBtn {
+  --base-scale: 1;
+  background: #ff8fb1;
+  color: white;
+  font-weight: 700;
+  animation: latido 1.4s infinite;
+}
+
+#noBtn { background: #ccc; }
+</style>
+</head>
+
+<body>
+
+<div class="corner left"><img src="https://i.imgur.com/jUwCtwt.png"></div>
+<div class="corner right"><img src="https://i.imgur.com/eSyK1q1.png"></div>
+
+<div class="start-screen" id="startScreen">
+  <div class="start-notification">📩 Tienes 1 mensaje nuevo</div>
+  <img src="https://i.imgur.com/Db8jIag.png">
+  <button class="open-btn" onclick="abrir()">Abrir 💌</button>
+</div>
+
+<div class="card">
+  <h1 id="title">¿Quieres ser mi San Valentín? 💓</h1>
+
+  <img id="mainImage" src="https://i.pinimg.com/736x/e6/6f/13/e66f13fce789f559b59fabfc9a1f8465.jpg">
+
+  <img id="firstNoImage" class="no-image" src="https://i.imgur.com/sUSOzTZ.png">
+  <img id="secondNoImage" class="no-image" src="https://i.imgur.com/tyMB6Cd.png">
+  <img id="thirdNoImage" class="no-image" src="https://i.pinimg.com/736x/e8/18/b8/e818b892d4e6c5b08aaa40c66a80b745.jpg">
+
+  <img id="leftImage" class="final" src="https://i.imgur.com/9gCkkBZ.png" style="display:none;">
+  <img id="rightImage" class="final" src="https://i.imgur.com/fJyPtCB.png" style="display:none;">
+
+  <div id="finalMessage">¡¡Sabía que dirías que siiii!! 💗💗</div>
+
+  <video id="finalVideo" autoplay loop muted playsinline>
+    <source src="https://i.imgur.com/HgQSmqn.mp4" type="video/mp4">
+  </video>
+
+  <div id="message"></div>
+
+  <div class="buttons">
+    <button id="yesBtn">Sí, obviamente quieroo 💓</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+</div>
+
+<script>
+function abrir() {
+  document.getElementById("startScreen").style.display = "none";
+}
+
+let noCount = 0;
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const title = document.getElementById("title");
+const finalVideo = document.getElementById("finalVideo");
+const leftImage = document.getElementById("leftImage");
+const rightImage = document.getElementById("rightImage");
+const mainImage = document.getElementById("mainImage");
+const finalMessage = document.getElementById("finalMessage");
+const firstNoImage = document.getElementById("firstNoImage");
+const secondNoImage = document.getElementById("secondNoImage");
+const thirdNoImage = document.getElementById("thirdNoImage");
+
+noBtn.onclick = () => {
+  noCount++;
+
+  if (noCount === 1) {
+    message.innerHTML = "<b>Creo que te equivocaste de respuesta, te daré otra oportunidad</b>";
+    mainImage.style.display = "none";
+    firstNoImage.style.display = "block";
+    yesBtn.style.setProperty("--base-scale", "1.2");
+  }
+
+  if (noCount === 2) {
+    message.innerHTML = "<b>Te volviste a equivocar, te daré otra oportunidad 🙄</b>";
+    firstNoImage.style.display = "none";
+    secondNoImage.style.display = "block";
+    yesBtn.style.setProperty("--base-scale", "1.4");
+  }
+
+  if (noCount === 3) {
+    message.innerHTML = "<b>LA ÚLTIMAA!!!</b>";
+    secondNoImage.style.display = "none";
+    thirdNoImage.style.display = "block";
+    noBtn.style.display = "none";
+    yesBtn.style.setProperty("--base-scale", "1.6");
+  }
+};
+
+yesBtn.onclick = () => {
+  message.style.display = "none";
+  noBtn.style.display = "none";
+  yesBtn.style.display = "none";
+  title.style.display = "none";
+
+  mainImage.style.display = "none";
+  firstNoImage.style.display = "none";
+  secondNoImage.style.display = "none";
+  thirdNoImage.style.display = "none";
+
+  leftImage.style.display = "block";
+  rightImage.style.display = "block";
+  finalVideo.style.display = "block";
+  finalMessage.style.display = "block";
+};
+</script>
+
+</body>
+</html>
